@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #cddafd, #eef2ff);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 500px;
+    }
+
+    #student-name {
+      font-size: 20px;
+      color: #007bff;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+      font-size: 26px;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+    }
+
+    .semester-link {
+      display: block;
+      margin: 10px 0;
+      padding: 12px;
+      background-color: #f8f9fa;
+      color: #007bff;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .semester-link:hover {
+      background-color: #007bff;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="student-name"></div>
+    <h2>Select Semester</h2>
+    <div class="semester-list" id="semesters">
+      <!-- JS will inject semester links -->
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const username = urlParams.get('username');
+
+    // Display the username
+    const studentNameDiv = document.getElementById("student-name");
+    studentNameDiv.textContent = `Welcome, ${username}`;
+
+    // Generate semester links
+    const semesters = [1, 2, 3, 4, 5, 6];
+    const listContainer = document.getElementById("semesters");
+
+    semesters.forEach(sem => {
+      const link = document.createElement("a");
+      link.href = `/student-result?username=${username}&semester=${sem}`;
+      link.textContent = `View Semester ${sem} Results`;
+      link.className = "semester-link";
+      listContainer.appendChild(link);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enter Student Marks</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       background: url('a1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      padding: 35px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 420px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #222;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    form input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Admin: Enter Student Marks</h2>
+    <form method="POST" action="/enter-marks">
+      <input name="regno" placeholder="RegNo" required>
+      <input name="exam_year_month" placeholder="Exam Year & Month (e.g. 2025 July)" required>
+      <input name="yos" placeholder="Year of Study">
+      <input name="sem" placeholder="Semester">
+      <input name="s1" placeholder="Subject 1">
+      <input name="s2" placeholder="Subject 2">
+      <input name="s3" placeholder="Subject 3">
+      <input name="s4" placeholder="Subject 4">
+      <input name="s5" placeholder="Subject 5">
+      <input name="status" placeholder="Pass/Fail">
+      <input name="sgpa" placeholder="SGPA">
+      <button type="submit">Submit Marks</button>
+    </form>
+  </div>
+
+</body>
+</html>
